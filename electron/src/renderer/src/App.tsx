@@ -1,8 +1,10 @@
+import AdminBelepesOldal from './pages/AdminBelepesOldal'
+
 function App(): React.JSX.Element {
   return (
-    <div>
-      <h1>Viszlát!</h1>
-    </div>
+    <>
+      <AdminBelepesOldal />
+    </>
   )
 }
 
