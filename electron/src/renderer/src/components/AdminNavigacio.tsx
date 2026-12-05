@@ -3,7 +3,7 @@ import { useAdminAuth } from '@renderer/context/AdminAuthContext'
 
 export type OldalNev = 'AdminAttekintes' | 'TanariKerelmek' | 'Panaszok' | 'Statiszika'
 
-interface AdminNavigacioProps {
+interface IAdminNavigacioProps {
   aktivOldal: OldalNev
   onOldalValtas: (oldal: OldalNev) => void
 }
@@ -11,7 +11,7 @@ interface AdminNavigacioProps {
 export function AdminNavigacio({
   aktivOldal,
   onOldalValtas
-}: AdminNavigacioProps): React.JSX.Element {
+}: IAdminNavigacioProps): React.JSX.Element {
   const { kilep } = useAdminAuth()
   return (
     <nav>
