@@ -6,34 +6,33 @@ create database IF NOT EXISTS tutorly
 
 use tutorly;
 
-CREATE TABLE IF NOT EXISTS felhasznalo (
+CREATE TABLE IF NOT EXISTS users (
     id INT NOT NULL AUTO_INCREMENT,
-    felhasznalonev VARCHAR(50) NOT NULL,
+    username VARCHAR(50) NOT NULL,
     email VARCHAR(255) NOT NULL,
-    jelszo_hash VARCHAR(255) NOT NULL,
-    szerep ENUM('diak', 'tanar') NOT NULL,
-    fiok_allapot ENUM('aktiv', 'felfuggesztett', 'torolt') NOT NULL DEFAULT 'aktiv',
-    email_megerositve BOOLEAN NOT NULL DEFAULT FALSE,
-    megerosito_kod VARCHAR(64) NULL,
-    megerosito_kod_lejarat DATETIME NULL,
-    bemutatkozas TEXT NULL,
-    jovahagyasi_allapot ENUM('varakozik', 'jovahagyva', 'elutasitva') NULL,
-    figyelmeztetes_szamlalo INT NOT NULL DEFAULT 0,
-    regisztracio_idopontja DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    password_hash VARCHAR(255) NOT NULL,
+    role ENUM('student', 'teacher') NOT NULL,
+    account_status ENUM('active', 'suspended', 'deleted') NOT NULL DEFAULT 'active',
+    email_verified BOOLEAN NOT NULL DEFAULT FALSE,
+    verification_code VARCHAR(64) NULL,
+    verification_code_expires DATETIME NULL,
+    bio TEXT NULL,
+    approval_status ENUM('pending', 'approved', 'rejected') NULL,
+    warning_count INT NOT NULL DEFAULT 0,
+    registered_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (id),
-    UNIQUE KEY uq_felhasznalo_felhasznalonev (felhasznalonev),
-    UNIQUE KEY uq_felhasznalo_email (email),
-    UNIQUE KEY uq_felhasznalo_megerosito_kod (megerosito_kod),
-    -- a kód és a lejárata mindig együtt van kitöltve (vagy együtt üres)
-    CONSTRAINT chk_felhasznalo_megerosito_kod
-        CHECK ((megerosito_kod IS NULL) = (megerosito_kod_lejarat IS NULL)),
-    -- jóváhagyási állapot csak tanárnál
-    CONSTRAINT chk_felhasznalo_jovahagyas
-        CHECK (szerep = 'tanar' OR jovahagyasi_allapot IS NULL),
-    CONSTRAINT chk_felhasznalo_figyelmeztetes
-        CHECK (figyelmeztetes_szamlalo >= 0)
+    UNIQUE KEY uq_users_username (username),
+    UNIQUE KEY uq_users_email (email),
+    UNIQUE KEY uq_users_verification_code (verification_code),
+    -- the code and its expiry are always set together (or both empty)
+    CONSTRAINT chk_users_verification_code
+        CHECK ((verification_code IS NULL) = (verification_code_expires IS NULL)),
+    -- approval status only for teachers
+    CONSTRAINT chk_users_approval_status
+        CHECK (role = 'teacher' OR approval_status IS NULL),
+    CONSTRAINT chk_users_warning_count
+        CHECK (warning_count >= 0)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_hungarian_ci;
 
-INSERT INTO felhasznalo (felhasznalonev, email, jelszo_hash, szerep, email_megerositve)
-VALUES ('diak1', 'diak1@teszt.hu', 'IDE_A_HASH', 'diak', 1);
-
+INSERT INTO users (username, email, password_hash, role, email_verified)
+VALUES ('student1', 'student1@test.hu', 'jelszo123', 'student', 1);
