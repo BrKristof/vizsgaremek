@@ -12,7 +12,6 @@ export function AdminNavigacio({
   aktivOldal,
   onOldalValtas
 }: IAdminNavigacioProps): React.JSX.Element {
-  const { kilep } = useAdminAuth()
   return (
     <nav>
       <button
@@ -39,7 +38,6 @@ export function AdminNavigacio({
       >
         Statiszika
       </button>
-      <button onClick={kilep}>Kilépés</button>
     </nav>
   )
 }

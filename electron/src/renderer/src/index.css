@@ -1,1 +1,9 @@
 @import 'tailwindcss';
+
+body {
+  background-color: #f7f3eb;
+}
+
+@theme {
+  --font-baskerville: 'Libre Baskerville', serif;
+}
