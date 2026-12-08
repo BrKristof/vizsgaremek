@@ -1,11 +1,17 @@
 import { randomBytes } from "node:crypto";
 import type { ResultSetHeader } from "mysql2/promise";
 import db from "../app/db.ts";
-import { rowToUser, type IUserRow, type Role, type User } from "../controllers/user/user.ts";
+import {
+  rowToUser,
+  type IUserRow,
+  type Role,
+  type User,
+} from "../controllers/user/user.ts";
 import { HttpError } from "../utils/httpError.ts";
+import { hashPassword } from "../utils/passwordHash.ts";
 import { emailService, type EmailService } from "./emailService.ts";
 
-const VERIFICATION_LINK_MINUTES = 5;
+const VERIFICATION_LINK_MINUTES = 30;
 const APP_URL = "http://localhost:3000";
 
 export interface IRegisterData {
@@ -15,7 +21,6 @@ export interface IRegisterData {
   role: Role;
   bio?: string | null;
 }
-
 
 export class UserService {
   private emailService: EmailService;
@@ -38,8 +43,11 @@ export class UserService {
       throw new HttpError(409, "Ezzel az e-mail címmel már regisztráltak.");
     }
 
-    const code = randomBytes(32).toString("hex"); // 64 characters = VARCHAR(64)
-    const expires = new Date(Date.now() + VERIFICATION_LINK_MINUTES * 60 * 1000);
+    const code = randomBytes(32).toString("hex"); //
+    const expires = new Date(
+      Date.now() + VERIFICATION_LINK_MINUTES * 60 * 1000,
+    );
+    const passwordHash = await hashPassword(data.password);
 
     let newId: number;
     try {
@@ -51,7 +59,7 @@ export class UserService {
         [
           data.username,
           data.email,
-          data.password,
+          passwordHash,
           data.role,
           data.bio ?? null,
           data.role === "teacher" ? "pending" : null,
@@ -63,18 +71,23 @@ export class UserService {
     } catch (err) {
       // If two requests register the same data at once, the UNIQUE key catches it.
       if ((err as { code?: string }).code === "ER_DUP_ENTRY") {
-        throw new HttpError(409, "A felhasználónév vagy az e-mail cím már foglalt.");
+        throw new HttpError(
+          409,
+          "A felhasználónév vagy az e-mail cím már foglalt.",
+        );
       }
       throw err;
     }
 
     await this.emailService.send(data.email, "email-verification", {
       username: data.username,
-      link: `${APP_URL}/auth/verify-email/${code}`,
+      link: `${APP_URL}/api/auth/verify-email/${code}`,
       expiresInMinutes: VERIFICATION_LINK_MINUTES,
     });
 
-    const [newRows] = await db.query("SELECT * FROM users WHERE id = ?", [newId]);
+    const [newRows] = await db.query("SELECT * FROM users WHERE id = ?", [
+      newId,
+    ]);
     return rowToUser((newRows as IUserRow[])[0]!);
   }
 

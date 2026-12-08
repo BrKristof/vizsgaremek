@@ -1,6 +1,7 @@
 import db from "../app/db.ts";
 import {rowToUser, type IUserRow, type User,} from "../controllers/user/user.ts";
 import { HttpError } from "../utils/httpError.ts";
+import { verifyPassword } from "../utils/passwordHash.ts";
 
 export class AuthService {
   public async login(identifier: string, password: string): Promise<User> {
@@ -11,7 +12,7 @@ export class AuthService {
     const row = (rows as IUserRow[])[0];
     const user = row ? rowToUser(row) : undefined;
 
-    if (!user || password !== user.password_hash) {
+    if (!user || !(await verifyPassword(user.password_hash, password))) {
       throw new HttpError(401, "Hibás azonosító vagy jelszó.");
     }
     if (user.account_status !== "active") {
