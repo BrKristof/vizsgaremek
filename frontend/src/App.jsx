@@ -1,121 +1,123 @@
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
 
+const benefits = [
+  {
+    title: 'Ellenőrzött tanárok',
+    description:
+      'Minden tanárprofilt jóváhagyunk, mielőtt órát hirdethet.',
+  },
+  {
+    title: 'Fix 60 perces órák',
+    description: 'Az ár mindig egy teljes órára szól, rejtett díj nélkül.',
+  },
+  {
+    title: 'Rugalmas lemondás',
+    description:
+      '24 órával az óra előtt még teljes visszatérítés jár.',
+  },
+]
+
 function App() {
-  const [count, setCount] = useState(0)
+  const [feedback, setFeedback] = useState('')
+
+  function handleSubmit(event) {
+    event.preventDefault()
+    setFeedback('A bejelentkezéshez még nincs szerverkapcsolat.')
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
+    <main className="login-page">
+      <section className="login-panel" aria-labelledby="login-title">
+        <a className="brand" href="/" aria-label="Tutorly főoldal">
+          tutorly<span>.</span>
+        </a>
+
+        <div className="login-content">
+          <h1 id="login-title">Bejelentkezés</h1>
+          <p className="login-intro">
+            Lépj be, és folytasd ott, ahol abbahagytad.
+          </p>
+
+          <form className="login-form" onSubmit={handleSubmit}>
+            <div className="form-field">
+              <label htmlFor="username">Email vagy felhasználónév</label>
+              <input
+                autoComplete="username"
+                id="username"
+                name="username"
+                placeholder="pelda@email.hu"
+                required
+              />
+            </div>
+
+            <div className="form-field">
+              <label htmlFor="password">Jelszó</label>
+              <input
+                autoComplete="current-password"
+                id="password"
+                name="password"
+                placeholder="Jelszó"
+                required
+                type="password"
+              />
+            </div>
+
+            <button className="login-button" type="submit">
+              Bejelentkezés
+            </button>
+            {feedback && (
+              <p className="form-feedback" role="status">
+                {feedback}
+              </p>
+            )}
+          </form>
+
+          <p className="register-prompt">
+            Még nincs fiókod?{' '}
+            <button
+              className="text-button"
+              onClick={() =>
+                setFeedback('A regisztrációs oldal később készül el.')
+              }
+              type="button"
+            >
+              Regisztrálj
+            </button>
           </p>
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
+
+        <p className="admin-note">
+          Az adminisztrátor külön asztali alkalmazásban lép be.
+        </p>
       </section>
 
-      <div className="ticks"></div>
+      <aside className="promo-panel" aria-label="A Tutorly előnyei">
+        <p className="promo-badge">
+          <span aria-hidden="true" />
+          Online magánórák, 60 percben
+        </p>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+        <h2 className="promo-heading">
+          Tanulj a saját
+          <br />
+          <span>tempódban.</span>
+        </h2>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+        <div className="benefits">
+          {benefits.map((benefit, index) => (
+            <article className="benefit" key={benefit.title}>
+              <span
+                aria-hidden="true"
+                className={`benefit-rule benefit-rule-${index + 1}`}
+              />
+              <h3>{benefit.title}</h3>
+              <p>{benefit.description}</p>
+            </article>
+          ))}
+        </div>
+      </aside>
+    </main>
   )
 }
 
