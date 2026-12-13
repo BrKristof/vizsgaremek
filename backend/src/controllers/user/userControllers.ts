@@ -2,7 +2,6 @@ import type { Request, Response } from "express";
 import { authService } from "../../services/authService.ts";
 import { userService } from "../../services/userService.ts";
 import { HttpError } from "../../utils/httpError.ts";
-import { signToken } from "../../utils/jwt.ts";
 
 
 function handleError(res: Response, err: unknown) {
@@ -71,7 +70,7 @@ export async function login(req: Request, res: Response) {
 
   try {
     const user = await authService.login(identifier.trim(), password);
-    const token = signToken({ id: user.id, role: user.role });
+    const token = await authService.createSession(user);
     return res.status(200).json({ message: "Sikeres belépés.", token, user });
   } catch (err) {
     return handleError(res, err);
