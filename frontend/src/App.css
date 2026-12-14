@@ -294,6 +294,35 @@
   line-height: 1.15;
 }
 
+.sign-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.sign-form .form-field label {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.sign-form .form-field input,
+.sign-form .login-button {
+  min-height: 50px;
+  padding: 12px 16px;
+  border-radius: 11px;
+  font-size: 16px;
+}
+
+.sign-form input::placeholder {
+  color: #697080;
+}
+
+.sign-passwords {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 14px;
+}
+
 .sign-roles {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
