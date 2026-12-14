@@ -6,14 +6,17 @@
     <!-- https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:"
+      content="
+    default-src 'self';
+    script-src 'self';
+    style-src 'self' 'unsafe-inline' https://googleapis.com https://googleapis.com;
+    font-src 'self' https://gstatic.com https://gstatic.com;
+    img-src 'self' data:;
+    "
     />
     <link rel="preconnect" href="https://googleapis.com" />
     <link rel="preconnect" href="https://gstatic.com" crossorigin />
-    <link
-     href="https://googleapis.com"
-     rel="stylesheet"
-    />
+    <link href="https://googleapis.com" rel="stylesheet" />
   </head>
 
   <body>

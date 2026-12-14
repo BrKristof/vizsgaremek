@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { useAdminAuth } from '@renderer/context/AdminAuthContext'
 import { ApiHiba } from '@renderer/api/ApiHiba'
-
+import background from '@renderer/assets/background.png'
 function AdminBelepesOldal(): React.JSX.Element {
   const { belep: contextBelep } = useAdminAuth()
   const [azonosito, setAzonosito] = useState('')
@@ -20,10 +20,12 @@ function AdminBelepesOldal(): React.JSX.Element {
     }
   }
   return (
-    <div className="flex min-h-screen items-center justify-center gap-4">
+    <div className="relative flex min-h-screen items-center justify-center gap-4">
+      <img src={background} className="absolute -z-10 h-full w-full object-cover opacity-25" />
+
       <input
         type="text"
-        className="w-64 border px-2 py-1 "
+        className="w-64 border px-2 py-1"
         placeholder="Add meg a felhasználó neved"
         value={azonosito}
         onChange={(e) => setAzonosito(e.target.value)}
@@ -35,7 +37,6 @@ function AdminBelepesOldal(): React.JSX.Element {
         value={jelszo}
         onChange={(e) => setJelszo(e.target.value)}
       />
-      {hiba && <p className="text-red-600">{hiba}</p>}
       <button className="border px-1" type="button" onClick={belep}>
         Bejelentkezés
       </button>

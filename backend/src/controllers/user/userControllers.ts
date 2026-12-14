@@ -70,7 +70,8 @@ export async function login(req: Request, res: Response) {
 
   try {
     const user = await authService.login(identifier.trim(), password);
-    return res.status(200).json({ message: "Sikeres belépés.", user });
+    const token = await authService.createSession(user);
+    return res.status(200).json({ message: "Sikeres belépés.", token, user });
   } catch (err) {
     return handleError(res, err);
   }

@@ -223,6 +223,43 @@
   line-height: 1.5;
 }
 
+.sign-page {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.sign-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px max(24px, 3.6%);
+  border-bottom: 1px solid #dfe3da;
+  background: #fff;
+}
+
+.sign-header h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.sign-content {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.sign-card {
+  width: min(100%, 480px);
+  min-height: clamp(280px, 50svh, 440px);
+  border: 1px solid #dfe3da;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 12px 36px rgb(32 35 31 / 8%);
+}
+
 @media (max-width: 900px) {
   .login-panel {
     padding-right: 8%;

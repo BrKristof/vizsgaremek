@@ -12,7 +12,7 @@ dist
 dist-ssr
 *.local
 /minta/
-/COPILOT_NOTES.md
+/NOTES.md
 
 # Editor directories and files
 .vscode/*

@@ -34,6 +34,5 @@ CREATE TABLE IF NOT EXISTS users (
         CHECK (warning_count >= 0)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_hungarian_ci;
 
--- password: jelszo123 (argon2id hash)
 INSERT INTO users (username, email, password_hash, role, email_verified)
 VALUES ('student1', 'student1@test.hu', '$argon2id$v=19$m=65536,t=3,p=4$MabGJCcgHhTw4jqOGKlINg$efNH79GiprFlEkT04XGLGvWVWj2ljbtq5jeOAXGhFdo', 'student', 1);
