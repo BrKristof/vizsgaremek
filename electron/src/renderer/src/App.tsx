@@ -1,4 +1,4 @@
-import { AdminAuthProvider, useAdminAuth } from './context/AdminAuthContext'
+import { AdminAuthProvider, useAdminAuth } from '@renderer/context/AdminAuthContext'
 import React, { useState, useEffect } from 'react'
 import { AdminVedettUtvonal } from './components/AdminVedettUtvonal'
 import { AdminNavigacio, OldalNev } from './components/AdminNavigacio'
