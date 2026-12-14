@@ -1,10 +1,15 @@
 function SignHeader() {
   return (
     <header className="sign-header">
-      <a className="brand" href="/" aria-label="Tutorly főoldal">
+      <span className="brand">
         tutorly<span>.</span>
-      </a>
-      <h1>Regisztráció</h1>
+      </span>
+      <p className="sign-login-prompt">
+        Már van profilod?
+        <a className="login-button" href="/">
+          Bejelentkezés
+        </a>
+      </p>
     </header>
   )
 }

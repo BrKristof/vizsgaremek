@@ -232,17 +232,34 @@
 
 .sign-header {
   display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
   align-items: center;
   justify-content: space-between;
-  padding: 24px max(24px, 3.6%);
+  padding: 16px max(16px, 3.6%);
   border-bottom: 1px solid #dfe3da;
   background: #fff;
 }
 
-.sign-header h1 {
+.sign-header .brand {
+  align-self: center;
+}
+
+.sign-login-prompt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 0 auto;
+  color: #000;
+  font-size: 13px;
+}
+
+.sign-login-prompt .login-button {
+  display: flex;
+  align-items: center;
   margin: 0;
-  font-size: 18px;
-  font-weight: 600;
+  padding: 0 16px;
+  text-decoration: none;
 }
 
 .sign-content {
